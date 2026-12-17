@@ -54,10 +54,6 @@ body.mirror {--paper:#faf9f6}
 .cover p {margin-top:22px;font:var(--display-weight) clamp(23px,2.2vw,46px)/1.18 var(--site-font);letter-spacing:-.025em;max-width:32em}
 .agency .cover {background:var(--paper)}
 .agency .cover::after {background:linear-gradient(#eef0e2ab,transparent 20%,transparent 47%,var(--paper) 86%)}
-.mirror .cover {align-items:center;background:#090909}
-.mirror .cover::before {z-index:-2;background:url(images/i-dont-like-you/mirror/visitor.webp) 60% 45% / 50% auto no-repeat,url(images/i-dont-like-you/mirror/eyes.webp) right center / 32% auto no-repeat;filter:saturate(.4)}
-.mirror .cover::after {background:linear-gradient(90deg,#090909 12%,#090909cc 38%,#09090911 90%),linear-gradient(#0009,transparent 30%,transparent 68%,#0008)}
-.mirror .cover p {max-width:22em}
 
 
 /* Full-frame work, then a compact catalogue entry. */
@@ -72,13 +68,12 @@ body:not(.bio) .mast.scrolled {
   backdrop-filter:blur(14px);
 }
 .cover {position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:100vh;min-height:100svh;color:var(--hero-ink,white)}
-.cover>img,.cover>video,.cover::after,.mirror .cover::before {
+.cover>img,.cover>video,.cover::after {
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
 }
-.cover::after,.mirror .cover::before {content:"";pointer-events:none}
+.cover::after {content:"";pointer-events:none}
 .cover::after {z-index:-1;background:linear-gradient(#000a,transparent 24%,transparent 77%,#0006)}
 .ruins .cover>img {object-position:50% 56%}
-.mirror .cover .cover-title {width:min(62vw,100svh)}
 .jump {position:absolute;right:var(--edge);bottom:32px;width:46px;height:46px;border:1px solid;border-radius:50%;display:grid;place-items:center;font-size:22px}
 .jump:hover {transform:translateY(3px)}
 .body {width:min(90%,1440px);margin:auto}
@@ -124,10 +119,6 @@ html:has(dialog[open]) {overflow:hidden}
   .body {width:auto;margin:0 var(--edge)}
   .cover p {font-size:21px;max-width:80%;text-wrap:balance}
   .cover .cover-title {font-size:clamp(44px,12vw,68px)}
-  .mirror .cover {align-items:flex-end;padding-bottom:94px}
-  .mirror .cover::before {background:url(images/i-dont-like-you/mirror/visitor.webp) 46% top / cover}
-  .mirror .cover::after {background:linear-gradient(#000a,transparent 26%,#0006 55%,#090909 96%)}
-  .mirror .cover .cover-title,.mirror .cover p {width:100%;max-width:100%}
   .next {flex-direction:column;align-items:stretch;gap:44px}
   .next>a:last-child {align-self:end;max-width:100%}
   .row {display:grid;gap:12px;margin:12px 0}
@@ -146,3 +137,32 @@ html:has(dialog[open]) {overflow:hidden}
 .split .w {display:inline-block;overflow:hidden;vertical-align:top;padding:0 .055em .16em;margin:0 -.055em -.16em}
 .split .w>span {display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.19,1,.22,1) calc(var(--wi,0)*65ms)}
 .split.is-in .w>span {transform:none}
+
+/* Leave the centre of the installation photograph clear. */
+.mirror {--hero-ink:#171615}
+.mirror .cover {background:#161514;min-height:0;height:57.12vw;padding:0 3.8vw;align-items:center}
+.mirror .cover::after {background:linear-gradient(#fff7 0%,transparent 18%)}
+.mirror .cover>div {width:27vw}
+.mirror .cover .cover-title {font-size:4.1vw}
+.mirror .cover p {font-size:clamp(17px,1.55vw,32px);line-height:1.3;max-width:16em}
+.mirror .jump {background:#fff9}
+:is(.echo,.language,.ruins) .cover::after {
+  background:linear-gradient(#0009,transparent 23%,transparent 43%,#000c);
+}
+:is(.echo,.language,.ruins) .cover p {max-width:26em;text-wrap:balance}
+.ruins .cover .cover-title {max-width:13em;font-size:clamp(42px,5.5vw,116px)}
+@media(max-width:760px) {
+  .mirror .cover {height:auto;min-height:100svh;padding:0;display:block}
+  .mirror .cover>img {position:relative;height:64svh;object-position:center}
+  .mirror .cover::after {background:linear-gradient(#fff8,transparent 14%)}
+  .mirror .cover>div {color:white;width:100%;padding:36px var(--edge) 100px}
+  .mirror .cover .cover-title {font-size:clamp(42px,11vw,66px)}
+  .mirror .cover p {font-size:20px;max-width:100%;margin-top:14px}
+  :is(.echo,.language,.ruins) .cover {padding-bottom:100px}
+  :is(.echo,.language,.ruins) .cover p {max-width:100%;font-size:20px;margin-top:16px}
+  .ruins .cover .cover-title {font-size:min(10vw,54px)}
+}
+
+.local-film {position:relative}
+.local-film .film {position:absolute;inset:0;border-radius:var(--image-radius)}
+.local-film .film[hidden] {display:none}

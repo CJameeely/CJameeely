@@ -1,15 +1,15 @@
 @font-face {
-  font-family: "Helvetica Neue Light";
-  src: url("fonts/helveticaneuew10-45ligh.latin.woff2") format("woff2");
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300;
+  font-weight: 400;
   font-display: swap;
 }
 
 :root {
-  --site-font: "Helvetica Neue Light", "Helvetica Neue", Arial, sans-serif;
-  --display-weight: 300;
-  --reading-weight: 300;
+  --site-font: "Newsreader", Georgia, serif;
+  --display-weight: 400;
+  --reading-weight: 400;
   --image-radius: 8px;
   font-family: var(--site-font);
   font-weight: var(--reading-weight);

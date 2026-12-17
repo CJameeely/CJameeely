@@ -45,9 +45,9 @@ body {
 .social-icon { color: var(--t-body); }
 .social-icon:hover { color: var(--t-accent); }
 .email-dropdown {
-  background: #000000;
-  border: 1px solid var(--t-ink);
-  border-radius: var(--radius-cards);
+  background: #111210;
+  border: 1px solid var(--t-hair);
+  border-radius: var(--image-radius);
   color: var(--t-body);
 }
 
@@ -285,7 +285,7 @@ html.scrolled .scroll-badge { transform: rotate(180deg) translateY(-8px); }
   display:inline-block;
   width:2.15em;
   height:1.5em;
-  vertical-align:-.36em;
+  vertical-align:-.42em;
   margin:0 .1em;
   border-radius:var(--radius-images);
   position:relative;
@@ -371,7 +371,7 @@ html.scrolled .scroll-badge { transform: rotate(180deg) translateY(-8px); }
 .nav-list>li>a:is(.lit,:hover,:focus-visible) {transform:none;color:var(--t-ink)}
 .nav-list>li>a:is(.lit,:hover,:focus-visible)::before {color:#e5c599}
 .nav-label,.works-label,.copyright {font-size:10px;letter-spacing:.14em;color:#aaa79d}
-.sidebar-bottom a:not(.social-icon) {font-size:14px;letter-spacing:0;text-transform:none}
+.sidebar-bottom > a {font-size:14px;letter-spacing:0;text-transform:none}
 @media (min-width:1025px) {
   .sidebar {padding-left:clamp(26px,2.65vw,46px);padding-right:8px}
   .nav-list>li>a {text-wrap:balance}
@@ -417,3 +417,8 @@ html.scrolled .scroll-badge { transform: rotate(180deg) translateY(-8px); }
 @media(prefers-reduced-motion:reduce) {
   .works-list a:is(:hover,:focus-visible) :is(.works-title,.works-preview) {transform:none}
 }
+
+.sidebar .email-dropdown a {font-size:14px;letter-spacing:0;text-transform:none}
+.email-dropdown a+a {border-top:1px solid var(--t-hair)}
+.social-icon:focus-visible,.email-dropdown a:focus-visible {outline:1px solid var(--t-ink);outline-offset:3px}
+.social-icon[aria-expanded=true] {color:var(--t-ink)}

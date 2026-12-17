@@ -204,6 +204,7 @@ a {
 }
 
 .sidebar-social {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--element-gap);
@@ -225,29 +226,21 @@ a {
 
 .social-icon:hover { color: var(--fg); }
 
-.social-email-wrap {
-  position: relative;
-}
-
 .email-dropdown {
-  display: none;
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 12px);
   left: 0;
-  background: var(--bg);
-  border: 1px solid var(--fg);
-  border-radius: 0;
-  padding: var(--spacing-12) 16px;
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--fg-2);
-  line-height: 1.9;
+  width: min(100%, 185px);
+  padding: 7px 12px;
   z-index: 200;
 }
 
-.email-dropdown span { display: block; }
-
-.social-email-wrap.open .email-dropdown { display: block; }
+.email-dropdown a {
+  display: block;
+  padding: 9px 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 
 /* ── Main Content Area ─────────────── */
 .content {

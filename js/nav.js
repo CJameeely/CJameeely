@@ -23,7 +23,25 @@
     btn.after(tabs);
   }
 
+  const email = sidebar.querySelector(".social-email-wrap");
+  const toggle = email?.querySelector("button");
+  const list = email?.querySelector(".email-dropdown");
+  function showEmail(open) {
+    if (!list || !toggle) return;
+    list.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  if (list && toggle) {
+    toggle.addEventListener("click", () => showEmail(list.hidden));
+    function dismiss(event) {
+      if (!list.hidden && !email.contains(event.target)) showEmail(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+  }
+
   function setOpen(open) {
+    if (!open) showEmail(false);
     root.classList.toggle("nav-open", open);
     btn.setAttribute("aria-expanded", String(open));
   }
@@ -34,7 +52,11 @@
     if (e.target.closest("a") && !e.target.closest(".social-email-wrap")) setOpen(false);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setOpen(false);
+    if (e.key !== "Escape") return;
+    if (list && !list.hidden) {
+      showEmail(false);
+      toggle.focus();
+    } else setOpen(false);
   });
   window.matchMedia("(min-width: 1025px)").addEventListener("change", function (m) {
     if (m.matches) setOpen(false);

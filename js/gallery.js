@@ -21,6 +21,23 @@ if (viewer) {
   };
 }
 
+const localFilm = document.querySelector('.local-film');
+if (localFilm) {
+  const video = localFilm.querySelector('video');
+  const play = localFilm.querySelector('button');
+  play.hidden = false;
+  video.controls = false;
+  play.addEventListener('click', () => {
+    video.controls = true;
+    play.hidden = true;
+    video.focus({preventScroll:true});
+    video.play().catch(() => {
+      play.hidden = false;
+      video.controls = false;
+    });
+  });
+}
+
 const film = document.querySelector('[data-film]');
 if (film) {
   film.addEventListener('click', event => {
@@ -47,27 +64,35 @@ function updateMast() {
 window.addEventListener('scroll', updateMast, {passive:true});
 updateMast();
 
-const orb = document.querySelector('.orb');
-if (orb) {
+const coverVideo = document.querySelector('.cover video[data-mp4]');
+if (coverVideo) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)');
+  let visible = false;
   function update() {
-    if (reduced.matches || navigator.connection?.saveData || document.hidden || orb.getBoundingClientRect().bottom <= 0) {
-      orb.pause();
+    if (!visible || reduced.matches || navigator.connection?.saveData || document.hidden) {
+      coverVideo.pause();
       return;
     }
-    if (!orb.src) {
-      const type = orb.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
-      orb.src = 'images/the-agency/intro.' + type;
-      if (type === 'webm') orb.addEventListener('error', () => {
-        orb.src = 'images/the-agency/intro.mp4';
-        orb.play().catch(()=>{});
-      }, {once:true});
+    if (!coverVideo.src) {
+      const {mp4, webm} = coverVideo.dataset;
+      if (webm && coverVideo.canPlayType('video/webm; codecs="vp9"')) {
+        coverVideo.addEventListener('error', () => {
+          coverVideo.src = mp4;
+          update();
+        }, {once:true});
+        coverVideo.src = webm;
+      } else {
+        coverVideo.src = mp4;
+      }
     }
-    orb.play().catch(()=>{});
+    coverVideo.play().catch(() => {});
   }
-  new IntersectionObserver(update).observe(orb);
-  reduced.addEventListener('change',update);
-  document.addEventListener('visibilitychange',update);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(coverVideo);
+  reduced.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
 }
 
 // Escape returns to the cover after following a homepage thumbnail.
