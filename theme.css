@@ -321,7 +321,6 @@ html.scrolled .scroll-badge { transform: rotate(180deg) translateY(-8px); }
 .contact .content {display:grid;align-items:center;padding-block:48px}
 .contact-sheet {max-width:880px}
 .contact-sheet .works-label {font-weight:var(--reading-weight)}
-.contact-sheet .home-bio {animation:none;line-height:1.18}
 .contact-sheet address {margin-top:clamp(44px,8vh,96px);font-style:normal}
 .contact-sheet address a {
   display:flex;
