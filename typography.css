@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Helvetica Neue Light";
+  src: url("fonts/helveticaneuew10-45ligh.latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+:root {
+  --site-font: "Helvetica Neue Light", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 300;
+  --reading-weight: 300;
+  --image-radius: 8px;
+  font-family: var(--site-font);
+  font-weight: var(--reading-weight);
+  font-synthesis: none;
+}
+
+button, input, select, textarea {font-family:inherit}
+.sidebar .sidebar-brand,.mast .brand {
+  font-size:21px;
+  letter-spacing:-.028em;
+  font-weight:var(--reading-weight);
+  line-height:1.19;
+}

@@ -1,115 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Language Distortion | CJ Li</title>
-  <link rel="icon" type="image/x-icon" href="images/pfavico.ico" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <link rel="stylesheet" href="theme.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Language Distortion, CJ Li</title>
+  <meta name="description" content="Inside a metal frame, a willow bends, a succulent fills with air and a mechanical flower opens. How much can we understand from a gesture alone?">
+  <link rel="icon" href="images/pfavico.ico">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="js/gallery.js"></script>
 </head>
-<body class="project ld">
-  <canvas id="liquid" data-palette="ld" aria-hidden="true"></canvas>
-  <aside class="sidebar">
-    <a class="sidebar-brand" href="index.html">CJ Li</a>
+<body class="language" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="CJ Li, home">CJ Li</a>
+    <nav aria-label="Main"><a href="index.html#works">Works</a><a href="bio.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main">
+    <article id="work" data-work="language">
+      <header class="cover"><img fetchpriority="high" src="images/language-distortion/final-3.jpg" width="1800" height="1011" alt="Pale robotic flowers and translucent tendrils">
 
-    <span class="nav-label">Works</span>
-    <ul class="nav-list">
-      <li><a href="unit-1.html">Echo Maze</a></li>
-      <li><a href="i-dont-like-you.html">I don&rsquo;t like you</a></li>
-      <li>
-        <a href="language-distortion.html" class="active">Language Distortion</a>
-        <ul class="nav-sub">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#process">Process</a></li>
-        </ul>
-      </li>
-      <li><a href="ruins-reconstruction.html">Interactive Reconstruction of Ruins</a></li>
-    </ul>
+        <a class="jump" href="#overview" aria-label="About Language Distortion">↓</a>
+      </header>
+      <div class="body">
+        <section class="intro" id="overview" aria-label="Overview">
+          <div>
+            <h1>Language Distortion</h1>
 
-    <div class="sidebar-bottom">
-    <div class="sidebar-social">
-        <a class="social-icon" href="https://www.instagram.com/cjameeely/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <div class="social-email-wrap">
-          <button class="social-icon" onclick="this.parentElement.classList.toggle('open')" title="Email">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-          </button>
-          <div class="email-dropdown">
-            <span>yl11942@nyu.edu</span>
-            <span>cjameeely@gmail.com</span>
+            <dl>
+              <dt>Artist</dt><dd>CJ Li</dd>
+              <dt>Medium</dt><dd>Robotic installation</dd>
+              <dt>Materials</dt><dd>Mechanical flower, inflatable succulent and willow</dd>
+            </dl>
           </div>
-        </div>
+          <div class="description"><p>Inside a metal frame, a willow bends, a succulent fills with air and a mechanical flower opens. How much can we understand from a gesture alone?</p></div>
+        </section>
+        <section class="watch">
+          <h2>Watch</h2>
+          <div class="screen">
+            <a class="film" href="https://www.youtube.com/watch?v=bmINlqwPnbw" data-film="bmINlqwPnbw" aria-label="Play Language Distortion film">
+              <img loading="lazy" src="images/language-distortion/final-1.jpg" alt="">
+              <span aria-hidden="true">▶</span>
+            </a>
+          </div>
+        </section>
+        <section class="stills">
+          <h2>Stills</h2>
+      <div class="row">
+        <button class="expand" aria-label="Enlarge image, Installation view with the control screen"><img loading="lazy" src="images/language-distortion/final-wide.jpg" width="1800" height="1011" alt="Installation view with the control screen"></button>
       </div>
-      <a href="bio.html">About</a>
-      <span class="copyright">© 2026</span>
-    </div>
-  </aside>
-
-  <main class="content">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <symbol id="l-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
-        <symbol id="l-q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.4"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
-        <symbol id="l-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8.5 4 3.5 4c0 5 3.5 8 8.5 8Z"/><path d="M12 14c0-4 3-6.5 8.5-6.5 0 4-3 6.5-8.5 6.5Z"/></symbol>
-        <symbol id="l-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 3c-4 0-6.5 3-6.5 7.5 0 5.5 3 10.5 6.5 10.5s6.5-5 6.5-10.5C18.5 6 16 3 12 3Z"/><path d="M8.8 10h1.6M13.6 10h1.6M12 11v3.2l-1 .6M10 17c1.3.8 2.7.8 4 0"/></symbol>
-        <symbol id="l-pose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.8"/><path d="M12.5 6.5 10 12l3 3-1 6M10 12l-3.5 1M12 8l4 2.5 2-2M13 15l3.5 2 1 4"/></symbol>
-        <symbol id="l-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol>
-        <symbol id="l-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10.5" rx="1.2"/><path d="M2 18.5h20l-1.5-3h-17Z"/><path d="M9.6 10.2a1.5 1.5 0 1 1 0 .1M14.4 10.2a1.5 1.5 0 1 1 0 .1M11 10.25h2"/></symbol>
-        <symbol id="l-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="6" width="16" height="12" rx="1.5"/><rect x="8" y="9.5" width="5" height="5"/><path d="M6 4v2M9 4v2M12 4v2M15 4v2M18 4v2M6 18v2M9 18v2M12 18v2M15 18v2M18 18v2"/></symbol>
-      </defs>
-    </svg>
-
-    <!-- ── 01 Work ── -->
-    <section class="project-section" id="work">
-      <div class="x-block">
-        <h1 class="x-h">Language Distortion</h1>
-        <div class="x-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/bmINlqwPnbw?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=bmINlqwPnbw&amp;playsinline=1&amp;rel=0" title="Language Distortion — final outcome video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div class="lay-chapter">
-          <div><p class="x-label">Responsive installation &middot; Robotic plants</p></div>
-          <p class="lay-statement">Understanding that happens before or beyond words.</p>
-        </div>
-        <div class="lay-offset" style="--a:0.85fr;--b:1.6fr">
-          <div><img src="images/language-distortion/final-tall.jpg" alt="The installation in its tower frame beside a laptop on a plinth" /></div>
-          <div><img src="images/language-distortion/final-wide.jpg" alt="Wide view of the installation against a bare wall" /></div>
-        </div>
-        <div class="x-row" style="margin-top:12px">
-          <img style="--r:1.78" src="images/language-distortion/final-1.jpg" alt="Close-up of the mechanical flower inside the frame" />
-          <img style="--r:1.78" src="images/language-distortion/final-2.jpg" alt="Inflated succulent leaf and willow tentacle" />
-          <img style="--r:1.78" src="images/language-distortion/final-3.jpg" alt="Willow tentacle with orange-tipped mesh petals" />
-        </div>
+      <div class="row">
+        <button class="expand" aria-label="Enlarge image, Mechanical petals"><img loading="lazy" src="images/language-distortion/final-1.jpg" width="1800" height="1011" alt="Mechanical petals"></button>
+        <button class="expand" aria-label="Enlarge image, Inflated leaves"><img loading="lazy" src="images/language-distortion/final-2.jpg" width="1800" height="1011" alt="Inflated leaves"></button>
       </div>
-    </section>
 
-    <!-- ── 02 Process ── -->
-    <section class="project-section" id="process" hidden>
-      <div class="x-block" style="margin-top:40px">
-        <h2 class="x-h">Process</h2>
-        <div class="x-videolink">
-          <b>Full process PDF &middot; 33 MB</b>
-          <a href="pdf/language-distortion.pdf" download><span>Download</span></a>
-          <a href="pdf/language-distortion.pdf" target="_blank" rel="noopener"><span>Open</span></a>
-        </div>
-        <div class="pdf-spreads">
-          <p class="x-label">Research</p>
-          <figure><img src="images/pdf-process/language-research-2.jpg" alt="Language Distortion research spread about post-verbal communication and artistic references" /><figcaption>Communication and artistic references</figcaption></figure>
-          <figure><img src="images/pdf-process/language-research-3.jpg" alt="Language Distortion research spread about plant behavior and concept development" /><figcaption>Plant behavior and concept development</figcaption></figure>
-          <p class="x-label">Process</p>
-          <figure><img src="images/pdf-process/language-process-4.jpg" alt="Language Distortion PDF spread showing structure, materials, and system architecture" /><figcaption>Structure, materials, and system</figcaption></figure>
-          <figure><img src="images/pdf-process/language-process-5.jpg" alt="Language Distortion PDF spread showing mechanisms and prototype assembly" /><figcaption>Mechanisms and prototype assembly</figcaption></figure>
-        </div>
+          <div class="links"><a href="pdf/language-distortion.pdf" target="_blank" rel="noopener">Project notes (PDF) ↗</a></div>
+        </section>
       </div>
-    </section>
+    </article>
+    <nav class="next" aria-label="More works"><a href="index.html#works">← All works</a>
+      <a href="ruins-reconstruction.html"><span class="label">Next work</span>Interactive Reconstruction of Ruins →</a>
+    </nav>
+    <dialog aria-label="Image viewer"><button aria-label="Close image">×</button><img alt=""></dialog>
   </main>
-  <script src="js/liquid.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/sections.js"></script>
-  <script src="js/chapters.js"></script>
-  <script src="js/project.js"></script>
-  <script src="js/type.js"></script>
+  <footer id="contact">
+    <div class="foot"><span>© CJ Li 2026</span><a href="contact.html">Contact Me ↗</a><a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

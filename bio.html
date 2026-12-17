@@ -1,61 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CJ Li | About</title>
-  <link rel="icon" type="image/x-icon" href="images/pfavico.ico" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="theme.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About, CJ Li</title>
+  <meta name="description" content="CJ Li makes interactive installations and games about how people see themselves through machines.">
+  <link rel="icon" href="images/pfavico.ico">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="js/liquid.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/type.js"></script>
 </head>
-<body>
-  <canvas id="liquid" data-palette="morandi-flow" aria-hidden="true"></canvas>
-  <aside class="sidebar">
-    <a class="sidebar-brand" href="index.html">CJ Li</a>
-
-    <span class="nav-label">Works</span>
-    <ul class="nav-list">
-      <li><a href="unit-1.html">Echo Maze</a></li>
-      <li><a href="i-dont-like-you.html">I don&rsquo;t like you</a></li>
-      <li><a href="language-distortion.html">Language Distortion</a></li>
-      <li><a href="ruins-reconstruction.html">Interactive Reconstruction of Ruins</a></li>
-    </ul>
-
-    <div class="sidebar-bottom">
-    <div class="sidebar-social">
-        <a class="social-icon" href="https://www.instagram.com/cjameeely/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <div class="social-email-wrap">
-          <button class="social-icon" onclick="this.parentElement.classList.toggle('open')" title="Email">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-          </button>
-          <div class="email-dropdown">
-            <span>yl11942@nyu.edu</span>
-            <span>cjameeely@gmail.com</span>
-          </div>
-        </div>
+<body class="bio" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="CJ Li, home">CJ Li</a>
+    <nav aria-label="Main"><a href="index.html#works">Works</a><a href="bio.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main">
+    <canvas id="liquid" data-palette="morandi-flow" aria-hidden="true"></canvas>
+    <article class="bio-page">
+      <div>
+        <h1 class="page-heading">CJ Li</h1>
+        <p class="artist-role">Interactive media artist</p>
       </div>
-      <a href="bio.html" class="active">About</a>
-      <span class="copyright">© 2026</span>
-    </div>
-  </aside>
-
-  <main class="content">
-    <a class="back-link" href="index.html">&larr; Home</a>
-    <h1 class="page-heading">About</h1>
-    <div class="intro-2col">
-      <p class="intro-label">Interactive media artist &mdash; NYU Shanghai</p>
-      <div class="text-block">
-      <p>CJ Li is an interactive media artist exploring how human emotion is mirrored and translated within technological systems.</p>
-      <p>Through light, image, sound, and algorithmic interaction, her work examines the relationship between artificial intelligence, social media, and self-perception.</p>
-      <p>Between logic and emotion, she asks: when technology begins to feel for us, what remains real?</p>
-      <p>She is currently studying Interactive Media Arts at NYU Shanghai.</p>
+      <div class="prose">
+        <p>CJ Li makes installations and games that ask what happens when a machine speaks for us, looks back at us, or decides what we might want.</p>
+        <p>In <a href="i-dont-like-you.html">I don’t like you</a>, a visitor leaves with a portrait made from strangers’ faces. In <a href="the-agency.html">The Agency</a>, a matchmaking service quietly rewrites a player’s words. Across these works, a small exchange with a machine becomes a question of authorship.</p>
+        <p>She studies Interactive Media Arts at NYU Shanghai. <a href="mailto:yl11942@nyu.edu">yl11942@nyu.edu</a></p>
+        <a href="index.html#works" class="line-link">Selected works ↗</a>
       </div>
-    </div>
+    </article>
+    <figure class="bio-image"><img class="" fetchpriority="high" src="images/i-dont-like-you/mirror/hand.webp" width="1080" height="625" alt="A visitor raises a hand in front of the mirrored screen"><figcaption>Installation view of I don’t like you</figcaption></figure>
   </main>
-  <script src="js/liquid.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/type.js"></script>
+  <footer id="contact">
+    <div class="foot"><span>© CJ Li 2026</span><a href="contact.html">Contact Me ↗</a><a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

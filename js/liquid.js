@@ -6,9 +6,40 @@
   var canvas = document.getElementById("liquid");
   if (!canvas) return;
 
+  // Ribbon colours are pre-multiplied by their brightness
+  var palettes = {
+    morandi: { c1: [0.275, 0.297, 0.272], c2: [0.567, 0.520, 0.460], c3: [0.483, 0.393, 0.379], sphere: 1 },
+    mirror:  { c1: [0.20,0.19,0.18], c2: [0.47,0.46,0.44], c3: [0.27,0.28,0.30] },
+    agency:  { c1: [0.227,0.196,0.086], c2: [0.53,0.38,0.17], c3: [0.32,0.32,0.15] },
+    green:   { c1: [0.060, 0.230, 0.130], c2: [0.150, 0.380, 0.210], c3: [0.040, 0.200, 0.160], sphere: 0 },
+    // Home palette at ~70% brightness, for reading pages
+    "morandi-flow": { c1: [0.193, 0.208, 0.190], c2: [0.397, 0.364, 0.322], c3: [0.338, 0.275, 0.265], sphere: 0 },
+    // Language Distortion: pale powder blue, lilac and cream, lighter than the home greens
+    ld:      { c1: [0.400, 0.460, 0.540], c2: [0.600, 0.530, 0.600], c3: [0.600, 0.560, 0.470], sphere: 0 },
+    echo:    { c1: [0.024, 0.042, 0.140], c2: [0.040, 0.160, 0.215], c3: [0.130, 0.042, 0.185], sphere: 0 },
+    // Interactive Reconstruction of Ruins: night navy and blueprint steel
+    ruin:    { c1: [0.020, 0.045, 0.100], c2: [0.090, 0.150, 0.240], c3: [0.045, 0.075, 0.140], sphere: 0 },
+    // Light theme (theme.css): values are what each ribbon takes away from white,
+    // leaving pale sage, liquid silver and deep olive (#778643) ribbons
+    sage:      { c1: [0.224, 0.200, 0.310], c2: [0.180, 0.174, 0.168], c3: [0.320, 0.285, 0.442], sphere: 0, light: 1 },
+    "sage-home": { c1: [0.224, 0.200, 0.310], c2: [0.180, 0.174, 0.168], c3: [0.320, 0.285, 0.442], sphere: 1, light: 1 }
+  };
+  var pal = palettes[canvas.getAttribute("data-palette")] || palettes.morandi;
+  const workColors = {
+    'echo-maze': palettes.echo,
+    mirror: palettes.mirror,
+    language: palettes.ld,
+    ruins: palettes.ruin,
+    agency: palettes.agency
+  };
   var gl = canvas.getContext("webgl", { antialias: false, alpha: false });
   if (!gl) {
     document.body.classList.add("no-webgl");
+    canvas.addEventListener('workcolor', e => {
+      const shade = workColors[e.detail]?.c2;
+      document.body.style.setProperty('--fallback-color',
+        shade ? 'rgb(' + shade.map(v => Math.round(v*255)).join(' ') + ')' : 'transparent');
+    });
     return;
   }
 
@@ -106,6 +137,11 @@
   var prog = gl.createProgram();
   if (!vs || !fs) {
     document.body.classList.add("no-webgl");
+    canvas.addEventListener('workcolor', e => {
+      const shade = workColors[e.detail]?.c2;
+      document.body.style.setProperty('--fallback-color',
+        shade ? 'rgb(' + shade.map(v => Math.round(v*255)).join(' ') + ')' : 'transparent');
+    });
     return;
   }
   gl.attachShader(prog, vs);
@@ -125,26 +161,31 @@
   var uMouse = gl.getUniformLocation(prog, "uMouse");
   var uScroll = gl.getUniformLocation(prog, "uScroll");
 
-  // Ribbon colours are pre-multiplied by their brightness
-  var palettes = {
-    morandi: { c1: [0.275, 0.297, 0.272], c2: [0.567, 0.520, 0.460], c3: [0.483, 0.393, 0.379], sphere: 1 },
-    green:   { c1: [0.060, 0.230, 0.130], c2: [0.150, 0.380, 0.210], c3: [0.040, 0.200, 0.160], sphere: 0 },
-    // Home palette at ~70% brightness, for reading pages
-    "morandi-flow": { c1: [0.193, 0.208, 0.190], c2: [0.397, 0.364, 0.322], c3: [0.338, 0.275, 0.265], sphere: 0 },
-    // Language Distortion: pale powder blue, lilac and cream, lighter than the home greens
-    ld:      { c1: [0.400, 0.460, 0.540], c2: [0.600, 0.530, 0.600], c3: [0.600, 0.560, 0.470], sphere: 0 },
-    echo:    { c1: [0.024, 0.042, 0.140], c2: [0.040, 0.160, 0.215], c3: [0.130, 0.042, 0.185], sphere: 0 },
-    // Interactive Reconstruction of Ruins: night navy and blueprint steel
-    ruin:    { c1: [0.020, 0.045, 0.100], c2: [0.090, 0.150, 0.240], c3: [0.045, 0.075, 0.140], sphere: 0 },
-    // Light theme (theme.css): values are what each ribbon takes away from white,
-    // leaving pale sage, liquid silver and deep olive (#778643) ribbons
-    sage:      { c1: [0.224, 0.200, 0.310], c2: [0.180, 0.174, 0.168], c3: [0.320, 0.285, 0.442], sphere: 0, light: 1 },
-    "sage-home": { c1: [0.224, 0.200, 0.310], c2: [0.180, 0.174, 0.168], c3: [0.320, 0.285, 0.442], sphere: 1, light: 1 }
-  };
-  var pal = palettes[canvas.getAttribute("data-palette")] || palettes.morandi;
-  gl.uniform3fv(gl.getUniformLocation(prog, "uC1"), pal.c1);
-  gl.uniform3fv(gl.getUniformLocation(prog, "uC2"), pal.c2);
-  gl.uniform3fv(gl.getUniformLocation(prog, "uC3"), pal.c3);
+  const ribbons = ['c1','c2','c3'].map((key, i) => ({
+    key, location: gl.getUniformLocation(prog, 'uC' + (i+1)),
+    from: pal[key], value: pal[key]
+  }));
+  let destination = pal, changedAt = -Infinity;
+  let settled = false;
+  function tint(now) {
+    if (settled) return;
+    const t = reduced ? 1 : Math.min(1, Math.max(0, (now - changedAt) / 1000));
+    settled = t === 1;
+    const mix = t*t*(3-2*t);
+    for (const r of ribbons) {
+      r.value = r.from.map((v,i) => v + (destination[r.key][i]-v)*mix);
+      gl.uniform3fv(r.location, r.value);
+    }
+  }
+  canvas.addEventListener('workcolor', e => {
+    const next = workColors[e.detail] || pal;
+    if (next === destination) return;
+    ribbons.forEach(r => r.from = r.value);
+    settled = false;
+    destination = next;
+    changedAt = performance.now();
+    if (reduced) frame(changedAt);
+  });
   gl.uniform1f(gl.getUniformLocation(prog, "uSphere"), pal.sphere);
   gl.uniform1f(gl.getUniformLocation(prog, "uLight"), pal.light ? 1 : 0);
 
@@ -176,33 +217,29 @@
     return Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
   }
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var start = performance.now();
-  var running = true;
-
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = motion.matches;
+  let start = performance.now(), pending, time = 20;
   function frame(now) {
-    mouse[0] += (target[0] - mouse[0]) * 0.03;
-    mouse[1] += (target[1] - mouse[1]) * 0.03;
-    scroll += (scrollTarget() - scroll) * (reduced ? 1 : 0.06);
+    cancelAnimationFrame(pending);
+    if (document.hidden) return;
+    tint(now);
+    if (!reduced) {
+      mouse[0] += (target[0] - mouse[0]) * 0.03;
+      mouse[1] += (target[1] - mouse[1]) * 0.03;
+      scroll += (scrollTarget() - scroll) * 0.06;
+      time = (now - start) / 1000 + 20;
+      pending = requestAnimationFrame(frame);
+    }
     gl.uniform1f(uScroll, scroll);
-    gl.uniform1f(uTime, (now - start) / 1000 + 20.0);
+    gl.uniform1f(uTime, time);
     gl.uniform2f(uMouse, mouse[0], mouse[1]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (running && !reduced) requestAnimationFrame(frame);
+    canvas.classList.add('ready');
   }
-
-  if (reduced) {
-    window.addEventListener("scroll", function () { requestAnimationFrame(frame); });
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    var wasRunning = running;
-    running = !document.hidden;
-    if (running && !wasRunning && !reduced) requestAnimationFrame(frame);
-  });
-
-  requestAnimationFrame(function (now) {
-    frame(now);
-    canvas.classList.add("ready");
-  });
+  function redraw() { frame(performance.now()); }
+  motion.addEventListener('change', () => { reduced = motion.matches; redraw(); });
+  window.addEventListener('resize', redraw);
+  document.addEventListener('visibilitychange', redraw);
+  redraw();
 })();

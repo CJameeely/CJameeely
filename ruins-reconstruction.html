@@ -1,110 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Interactive Reconstruction of Ruins | CJ Li</title>
-  <link rel="icon" type="image/x-icon" href="images/pfavico.ico" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <link rel="stylesheet" href="theme.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interactive Reconstruction of Ruins, CJ Li</title>
+  <meta name="description" content="Three different repairs start with the same fragment of a Shanghai lane house. Moving between them, the viewer decides where the evidence ends and the imagined building begins.">
+  <link rel="icon" href="images/pfavico.ico">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="js/gallery.js"></script>
 </head>
-<body class="project ruin">
-  <canvas id="liquid" data-palette="ruin" aria-hidden="true"></canvas>
-  <aside class="sidebar">
-    <a class="sidebar-brand" href="index.html">CJ Li</a>
+<body class="ruins" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="CJ Li, home">CJ Li</a>
+    <nav aria-label="Main"><a href="index.html#works">Works</a><a href="bio.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main">
+    <article id="work" data-work="ruins">
+      <header class="cover"><img fetchpriority="high" src="images/ruins/hero.jpg" width="1086" height="1448" alt="A line drawing extends the brick walls of a damaged shikumen">
 
-    <span class="nav-label">Works</span>
-    <ul class="nav-list">
-      <li><a href="unit-1.html">Echo Maze</a></li>
-      <li><a href="i-dont-like-you.html">I don&rsquo;t like you</a></li>
-      <li><a href="language-distortion.html">Language Distortion</a></li>
-      <li>
-        <a href="ruins-reconstruction.html" class="active">Interactive Reconstruction of Ruins</a>
-        <ul class="nav-sub">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#process">Process</a></li>
-        </ul>
-      </li>
-    </ul>
+        <a class="jump" href="#overview" aria-label="About Interactive Reconstruction of Ruins">↓</a>
+      </header>
+      <div class="body">
+        <section class="intro" id="overview" aria-label="Overview">
+          <div>
+            <h1>Interactive Reconstruction of Ruins</h1>
 
-    <div class="sidebar-bottom">
-    <div class="sidebar-social">
-        <a class="social-icon" href="https://www.instagram.com/cjameeely/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <div class="social-email-wrap">
-          <button class="social-icon" onclick="this.parentElement.classList.toggle('open')" title="Email">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-          </button>
-          <div class="email-dropdown">
-            <span>yl11942@nyu.edu</span>
-            <span>cjameeely@gmail.com</span>
+            <dl>
+              <dt>Artist</dt><dd>CJ Li</dd>
+              <dt>Medium</dt><dd>Interactive digital work</dd>
+              <dt>Subject</dt><dd>Shikumen architecture, Shanghai</dd>
+            </dl>
           </div>
-        </div>
+          <div class="description"><p>Three different repairs start with the same fragment of a Shanghai lane house. Moving between them, the viewer decides where the evidence ends and the imagined building begins.</p></div>
+        </section>
+        <section class="watch">
+          <h2>Watch</h2>
+          <div class="screen">
+            <a class="film" href="https://www.youtube.com/watch?v=ROIjllaEjbc" data-film="ROIjllaEjbc" aria-label="Play Interactive Reconstruction of Ruins film">
+              <img loading="lazy" src="images/ruins/ui-result.jpg" alt="">
+              <span aria-hidden="true">▶</span>
+            </a>
+          </div>
+        </section>
+        <section class="stills">
+          <h2>Stills</h2>
+      <div class="row">
+        <button class="expand" aria-label="Enlarge image, Three reconstructions of the same lane"><img loading="lazy" src="images/ruins/final-lane.jpg" width="2000" height="1684" alt="Three reconstructions of the same lane"></button>
       </div>
-      <a href="bio.html">About</a>
-      <span class="copyright">© 2026</span>
-    </div>
-  </aside>
-
-  <main class="content">
-
-    <!-- ── 01 Work ── -->
-    <section class="project-section" id="work">
-      <div class="x-block">
-        <h1 class="x-h">Interactive Reconstruction of Ruins</h1>
-        <div class="x-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/ROIjllaEjbc?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=ROIjllaEjbc&amp;playsinline=1&amp;rel=0" title="Interactive Reconstruction of Ruins — final video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div class="x-videolink rr-links">
-          <b>Live system</b>
-          <a href="https://cjameeely.github.io/ai-driven-lane-reconstruction/" target="_blank" rel="noopener"><span>Website</span></a>
-          <a href="https://cjameeely.github.io/ai-driven-lane-reconstruction/web/system.html?guide=1" target="_blank" rel="noopener"><span>Demo</span></a>
-        </div>
-        <div class="lay-chapter">
-          <div><p class="x-label">An AI-assisted system for rebuilding heritage architecture after disaster</p></div>
-          <p class="lay-statement">One ruin becomes three repairs.</p>
-        </div>
-        <div class="lay-offset" style="--a:1fr;--b:1.55fr">
-          <div><img src="images/ruins/hero.jpg" alt="Point-line reconstruction of a shikumen rising from its burned brick walls" /></div>
-          <div><img src="images/ruins/final-lane.jpg" alt="One ruin, three repairs: the burned lane split into before, Almond, Ban and Shikumen" /></div>
-        </div>
-        <div class="x-row" style="margin-top:12px">
-          <img style="--r:1.668" src="images/ruins/ui-upload.jpg" alt="Web system: upload evidence of the damaged building and a style reference" />
-          <img style="--r:1.668" src="images/ruins/ui-grammars.jpg" alt="Web system: one ruin, three grammars to choose from" />
-          <img style="--r:1.668" src="images/ruins/ui-result.jpg" alt="Web system: the reconstructed lane with evidence and coverage readings" />
-        </div>
+      <div class="row">
+        <button class="expand" aria-label="Enlarge image, Photographic evidence"><img loading="lazy" src="images/ruins/ui-upload.jpg" width="1228" height="736" alt="Photographic evidence"></button>
+        <button class="expand" aria-label="Enlarge image, Three reconstruction approaches"><img loading="lazy" src="images/ruins/ui-grammars.jpg" width="1228" height="736" alt="Three reconstruction approaches"></button>
+        <button class="expand" aria-label="Enlarge image, The reconstructed lane"><img loading="lazy" src="images/ruins/ui-result.jpg" width="1228" height="736" alt="The reconstructed lane"></button>
       </div>
-    </section>
 
-    <!-- ── 02 Process ── -->
-    <section class="project-section" id="process" hidden>
-      <div class="x-block" style="margin-top:40px">
-        <h2 class="x-h">Process</h2>
-        <div class="x-videolink">
-          <b>Full process PDF &middot; 20 MB</b>
-          <a href="pdf/ruins-reconstruction.pdf" download><span>Download</span></a>
-          <a href="pdf/ruins-reconstruction.pdf" target="_blank" rel="noopener"><span>Open</span></a>
-        </div>
-        <div class="pdf-spreads">
-          <p class="x-label">Research</p>
-          <figure><img src="images/pdf-process/ruins-research-2.jpg" alt="Background and research spread: shikumen lanes, case studies and first-hand interviews" /><figcaption>Background, case studies and interviews</figcaption></figure>
-          <figure><img src="images/pdf-process/ruins-research-3.jpg" alt="Reconstruction analysis spread: structures, epistemic layers and the AI reconstruction tool" /><figcaption>Structures, epistemic layers and concept</figcaption></figure>
-          <figure><img src="images/pdf-process/ruins-research-4.jpg" alt="Environment spread: visual references and damage visualization" /><figcaption>Fire memory and damage visualization</figcaption></figure>
-          <p class="x-label">Process</p>
-          <figure><img src="images/pdf-process/ruins-process-5.jpg" alt="Visualization spread: three references through the Rhino, Grasshopper and web pipeline" /><figcaption>Visualization pipeline</figcaption></figure>
-          <figure><img src="images/pdf-process/ruins-process-6.jpg" alt="Scene setting and technical process spread: lilong context, lane variations and tools" /><figcaption>Lilong context and tools</figcaption></figure>
-          <figure><img src="images/pdf-process/ruins-process-7.jpg" alt="Experiment spread: workflow, lane testing and storyboard" /><figcaption>Workflow, lane testing and storyboard</figcaption></figure>
-        </div>
+          <div class="links"><a href="https://cjameeely.github.io/ai-driven-lane-reconstruction/web/system.html?guide=1">Explore the reconstruction ↗</a>
+            <a href="https://cjameeely.github.io/ai-driven-lane-reconstruction/">Project website ↗</a>
+            <a href="pdf/ruins-reconstruction.pdf" target="_blank" rel="noopener">Project notes (PDF) ↗</a></div>
+        </section>
       </div>
-    </section>
+    </article>
+    <nav class="next" aria-label="More works"><a href="index.html#works">← All works</a>
+      <a href="the-agency.html"><span class="label">Next work</span>The Agency →</a>
+    </nav>
+    <dialog aria-label="Image viewer"><button aria-label="Close image">×</button><img alt=""></dialog>
   </main>
-  <script src="js/liquid.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/sections.js"></script>
-  <script src="js/chapters.js"></script>
-  <script src="js/project.js"></script>
-  <script src="js/type.js"></script>
+  <footer id="contact">
+    <div class="foot"><span>© CJ Li 2026</span><a href="contact.html">Contact Me ↗</a><a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

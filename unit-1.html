@@ -1,97 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Echo Maze | CJ Li</title>
-  <link rel="icon" type="image/x-icon" href="images/pfavico.ico" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="project.css" />
-  <link rel="stylesheet" href="theme.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Echo Maze, CJ Li</title>
+  <meta name="description" content="Mirrors multiply a handful of lights into a room that seems to extend past its walls. A marble crosses the maze, and its reflections travel with it.">
+  <link rel="icon" href="images/pfavico.ico">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="js/gallery.js"></script>
 </head>
-<body class="project echo">
-  <canvas id="liquid" data-palette="echo" aria-hidden="true"></canvas>
-  <aside class="sidebar">
-    <a class="sidebar-brand" href="index.html">CJ Li</a>
+<body class="echo" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="CJ Li, home">CJ Li</a>
+    <nav aria-label="Main"><a href="index.html#works">Works</a><a href="bio.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main">
+    <article id="work" data-work="echo">
+      <header class="cover"><img fetchpriority="high" src="images/echo-maze/hero-maze.jpg" width="1800" height="1351" alt="Blue and violet light reflected in the walls of a mirror maze">
 
-    <span class="nav-label">Works</span>
-    <ul class="nav-list">
-      <li>
-        <a href="unit-1.html" class="active">Echo Maze</a>
-        <ul class="nav-sub">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#process">Process</a></li>
-        </ul>
-      </li>
-      <li><a href="i-dont-like-you.html">I don&rsquo;t like you</a></li>
-      <li><a href="language-distortion.html">Language Distortion</a></li>
-      <li><a href="ruins-reconstruction.html">Interactive Reconstruction of Ruins</a></li>
-    </ul>
+        <a class="jump" href="#overview" aria-label="About Echo Maze">↓</a>
+      </header>
+      <div class="body">
+        <section class="intro" id="overview" aria-label="Overview">
+          <div>
+            <h1>Echo Maze</h1>
 
-    <div class="sidebar-bottom">
-    <div class="sidebar-social">
-        <a class="social-icon" href="https://www.instagram.com/cjameeely/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <div class="social-email-wrap">
-          <button class="social-icon" onclick="this.parentElement.classList.toggle('open')" title="Email">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-          </button>
-          <div class="email-dropdown">
-            <span>yl11942@nyu.edu</span>
-            <span>cjameeely@gmail.com</span>
+            <dl>
+              <dt>Artist</dt><dd>CJ Li</dd>
+              <dt>Medium</dt><dd>Kinetic light installation</dd>
+              <dt>Materials</dt><dd>Mirrors, light and marbles</dd>
+            </dl>
           </div>
-        </div>
+          <div class="description"><p>Mirrors multiply a handful of lights into a room that seems to extend past its walls. A marble crosses the maze, and its reflections travel with it. The work asks whether a machine can recognise an emotion or simply return its reflection.</p></div>
+        </section>
+        <section class="watch">
+          <h2>Watch</h2>
+          <div class="screen">
+            <a class="film" href="https://www.youtube.com/watch?v=JaoxVfrFcCE" data-film="JaoxVfrFcCE" aria-label="Play Echo Maze film">
+              <img loading="lazy" src="images/echo-maze/final-maze.jpg" alt="">
+              <span aria-hidden="true">▶</span>
+            </a>
+          </div>
+        </section>
+        <section class="stills">
+          <h2>Stills</h2>
+      <div class="row">
+        <button class="expand" aria-label="Enlarge image, Reflected light across the installation room"><img loading="lazy" src="images/echo-maze/final-room.jpg" width="1351" height="1800" alt="Reflected light across the installation room"></button>
+        <button class="expand" aria-label="Enlarge image, Mirrors and marbles seen from above"><img loading="lazy" src="images/echo-maze/final-maze.jpg" width="1800" height="1351" alt="Mirrors and marbles seen from above"></button>
       </div>
-      <a href="bio.html">About</a>
-      <span class="copyright">© 2026</span>
-    </div>
-  </aside>
 
-  <main class="content">
-    <!-- ── 01 Work ── -->
-    <section class="project-section" id="work">
-      <div class="x-block">
-        <h1 class="x-h">Echo Maze</h1>
-        <div class="x-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/JaoxVfrFcCE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=JaoxVfrFcCE&amp;playsinline=1&amp;rel=0" title="Echo Maze — final outcome video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div class="lay-chapter">
-          <div><p class="x-label">Kinetic light installation &middot; Mirror maze</p></div>
-          <p class="lay-statement">Does AI understand emotion, or only reflect it back to us?</p>
-        </div>
-        <div class="lay-offset" style="--a:1fr;--b:1.4fr">
-          <div><img src="images/echo-maze/final-room.jpg" alt="Echo Maze glowing cyan with violet light cast on the wall behind" /></div>
-          <div><img src="images/echo-maze/final-maze.jpg" alt="Close view of the lit mirror walls and marbles inside the maze" /></div>
-        </div>
+          <div class="links"><a href="pdf/echo-maze.pdf" target="_blank" rel="noopener">Project notes (PDF) ↗</a></div>
+        </section>
       </div>
-    </section>
-
-    <!-- ── 02 Process ── -->
-    <section class="project-section" id="process" hidden>
-      <div class="x-block" style="margin-top:40px">
-        <h2 class="x-h">Process</h2>
-        <div class="x-videolink">
-          <b>Full process PDF &middot; 26 MB</b>
-          <a href="pdf/echo-maze.pdf" download><span>Download</span></a>
-          <a href="pdf/echo-maze.pdf" target="_blank" rel="noopener"><span>Open</span></a>
-        </div>
-        <div class="pdf-spreads">
-          <p class="x-label">Research</p>
-          <figure><img src="images/pdf-process/echo-research-2.jpg" alt="Echo Maze research spread about AI empathy and emotional projection" /><figcaption>AI empathy and emotional projection</figcaption></figure>
-          <figure><img src="images/pdf-process/echo-research-3.jpg" alt="Echo Maze research spread about ethics and artistic references" /><figcaption>Ethics and artistic references</figcaption></figure>
-          <p class="x-label">Process</p>
-          <figure><img src="images/pdf-process/echo-process-4.jpg" alt="Echo Maze PDF spread showing the first light and material experiment" /><figcaption>Light and material study</figcaption></figure>
-          <figure><img src="images/pdf-process/echo-process-5.jpg" alt="Echo Maze PDF spread showing mirror maze construction and calibration" /><figcaption>Maze construction and calibration</figcaption></figure>
-        </div>
-      </div>
-    </section>
+    </article>
+    <nav class="next" aria-label="More works"><a href="index.html#works">← All works</a>
+      <a href="i-dont-like-you.html"><span class="label">Next work</span>I don’t like you →</a>
+    </nav>
+    <dialog aria-label="Image viewer"><button aria-label="Close image">×</button><img alt=""></dialog>
   </main>
-  <script src="js/liquid.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/sections.js"></script>
-  <script src="js/chapters.js"></script>
-  <script src="js/project.js"></script>
-  <script src="js/type.js"></script>
+  <footer id="contact">
+    <div class="foot"><span>© CJ Li 2026</span><a href="contact.html">Contact Me ↗</a><a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>
