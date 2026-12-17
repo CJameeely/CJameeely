@@ -166,3 +166,17 @@ html:has(dialog[open]) {overflow:hidden}
 .local-film {position:relative}
 .local-film .film {position:absolute;inset:0;border-radius:var(--image-radius)}
 .local-film .film[hidden] {display:none}
+
+.process-note {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 25em);
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+  margin: clamp(44px, 6vw, 96px) 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .process-note {grid-template-columns: minmax(0, 320px)}
+}
