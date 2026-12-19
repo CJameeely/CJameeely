@@ -7,7 +7,7 @@
   <meta name="description" content="In a pale green matchmaking agency, an AI orb offers to speak for you. Each round it rewrites your words and chooses more of your traits. The only way out is to meet the person it ranked last.">
   <link rel="icon" href="images/pfavico.ico">
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="gallery.css?v=20261219b">
   <script defer src="js/gallery.js"></script>
 </head>
 <body class="agency" id="top">
@@ -22,9 +22,13 @@
         <div><div class="cover-title">The Agency</div>
           <p>A first-person game about AI that speaks for you.</p>
         </div>
-        <a class="jump" href="#overview" aria-label="About The Agency">↓</a>
+        <a class="jump" href="#watch" aria-label="Watch the project film">↓</a>
       </header>
       <div class="body">
+        <section class="watch" id="watch">
+          <h2>Full playthrough</h2>
+          <video class="game" controls playsinline preload="none" aria-label="The Agency playthrough" poster="images/the-agency/scenes/01_intro_waiting_bench.webp" src="images/the-agency/the-agency-web.mp4"></video>
+        </section>
         <section class="intro" id="overview" aria-label="Overview">
           <div>
             <h1>The Agency</h1>
@@ -36,44 +40,84 @@
               <dt>Tools</dt><dd>Unity, Blender, Meta XR</dd>
             </dl>
           </div>
-          <div class="description"><h2>Concept</h2><p>In this game, an AI matchmaker rewrites your replies and gradually takes over the choices that define you. I wanted to explore what happens to intimacy when we let a system choose our most appealing words. If someone falls for the edited version, who have they met?</p></div>
+          <div class="description">
+            <h2>Concept</h2>
+            <p>In The Agency, a silver orb offers to help you find a match. With each encounter, it rewrites more of what you say and chooses more of the traits that define you.</p>
+            <p>If someone falls for the version of you that an AI has edited, who have they met?</p>
+          </div>
         </section>
-        <section class="watch">
-          <h2>Watch</h2>
-          <video class="game" controls playsinline preload="none" aria-label="The Agency playthrough" poster="images/the-agency/04_static_after.webp" src="images/the-agency/playthrough.mp4"></video>
+        <section id="scenes" class="agency-chapter">
+          <h2>Scenes</h2>
+          <div class="agency-grid">
+            <button class="expand" aria-label="Enlarge image, Two messages above the waiting bench"><img loading="lazy" src="images/the-agency/scenes/01_intro_waiting_bench.webp" width="2400" height="1350" alt="Two messages above the waiting bench"></button>
+            <button class="expand" aria-label="Enlarge image, A rounded computer on the apartment desk"><img loading="lazy" src="images/the-agency/scenes/02_intro_apartment.webp" width="2400" height="1350" alt="A rounded computer on the apartment desk"></button>
+            <button class="expand" aria-label="Enlarge image, The silver orb above the lobby seating"><img loading="lazy" src="images/the-agency/scenes/03_lobby.webp" width="2400" height="1350" alt="The silver orb above the lobby seating"></button>
+            <button class="expand" aria-label="Enlarge image, Reels and consoles in the Computing Room"><img loading="lazy" src="images/the-agency/scenes/04_computing_room.webp" width="2400" height="1350" alt="Reels and consoles in the Computing Room"></button>
+            <button class="expand" aria-label="Enlarge image, A giraffe beneath the circular lights of the Palm Atrium"><img loading="lazy" src="images/the-agency/scenes/05_palm_atrium.webp" width="2400" height="1350" alt="A giraffe beneath the circular lights of the Palm Atrium"></button>
+            <button class="expand" aria-label="Enlarge image, Mint arches in the Meeting Gallery"><img loading="lazy" src="images/the-agency/scenes/06_meeting_gallery.webp" width="2400" height="1350" alt="Mint arches in the Meeting Gallery"></button>
+            <button class="expand" aria-label="Enlarge image, A mannequin between the dressing booths"><img loading="lazy" src="images/the-agency/scenes/07_dressing_room.webp" width="2400" height="1350" alt="A mannequin between the dressing booths"></button>
+            <button class="expand" aria-label="Enlarge image, Three chairs in the South Reading Room"><img loading="lazy" src="images/the-agency/scenes/08_south_reading_room.webp" width="2400" height="1350" alt="Three chairs in the South Reading Room"></button>
+            <button class="expand" aria-label="Enlarge image, A personal ad beside the silver orb"><img loading="lazy" src="images/the-agency/scenes/09_poster_wall.webp" width="2400" height="1350" alt="A personal ad beside the silver orb"></button>
+          </div>
         </section>
-        <section class="stills">
-          <h2>Stills</h2>
-      <div class="row">
-        <button class="expand" aria-label="Enlarge image, A giraffe waits in the pale green Palm Atrium"><img loading="lazy" src="images/the-agency/01_palm_atrium_hero.webp" width="2400" height="1350" alt="A giraffe waits in the pale green Palm Atrium"></button>
-      </div>
-      <div class="row">
-        <button class="expand" aria-label="Enlarge image, Waiting room"><img loading="lazy" src="images/the-agency/01_intro_waiting_bench.webp" width="2400" height="1350" alt="Waiting room"></button>
-        <button class="expand" aria-label="Enlarge image, Meeting Gallery"><img loading="lazy" src="images/the-agency/06_meeting_gallery.webp" width="2400" height="1350" alt="Meeting Gallery"></button>
-        <button class="expand" aria-label="Enlarge image, Computing Room"><img loading="lazy" src="images/the-agency/07_computing_room.webp" width="2400" height="1350" alt="Computing Room"></button>
-      </div>
-<p class="aside">Each visitor is a human need translated into a number. “Someone who looks up to me” becomes “Height ≥ 500 cm.”</p>
-      <div class="row">
-        <button class="expand" aria-label="Enlarge image, The ten visitors"><img loading="lazy" src="images/the-agency/lineup_04_final_labeled_3840_v2.webp" width="2400" height="1291" alt="The ten visitors"></button>
-      </div>
-      <div class="row">
-        <button class="expand" aria-label="Enlarge image, Feeding the giraffe"><img loading="lazy" src="images/the-agency/10_giraffe_target.webp" width="1868" height="1910" alt="Feeding the giraffe"></button>
-        <button class="expand" aria-label="Enlarge image, Meeting the robot"><img loading="lazy" src="images/the-agency/11_robot_tilt.webp" width="2100" height="2110" alt="Meeting the robot"></button>
-      </div>
-<p class="aside"><s>Can you look down at me?</s><br>I’m completely drawn to you.</p>
-      <div class="row">
-        <button class="expand" aria-label="Enlarge image, The handwritten and rewritten feedback on a ticket stub"><img loading="lazy" src="images/the-agency/05_stub.webp" width="2400" height="830" alt="The handwritten and rewritten feedback on a ticket stub"></button>
-      </div>
-
-          <figure class="process-note">
-            <button class="expand" aria-label="Enlarge process image"><img loading="lazy" src="images/the-agency/giraffe_process_v2.webp" width="1227" height="660" alt="Four stages of the giraffe model from concept to final materials"></button>
-            <figcaption>I stretched the giraffe’s neck until the player had to look up to meet its eyes.</figcaption>
-          </figure>
+        <section id="details" class="agency-chapter">
+          <h2>Details</h2>
+          <h3>The orb</h3>
+          <div class="agency-orb">
+            <button class="expand" aria-label="Enlarge image, The mercury orb changing shape"><img loading="lazy" src="images/the-agency/details/mercury-forms.webp" width="720" height="720" alt="The mercury orb changing shape"></button>
+            <button class="expand" aria-label="Enlarge image, Fifteen forms of the mercury orb"><img loading="lazy" src="images/the-agency/details/mercury-studies.jpg" width="1000" height="600" alt="Fifteen forms of the mercury orb"></button>
+          </div>
+          <div class="description">
+            <h3>The visitors</h3>
+            <p>Each visitor gives physical form to a preference the agency has turned into a number. “Someone who looks up to me” becomes “Height ≥ 500 cm.”</p>
+          </div>
+          <div class="visitor-grid">
+            <button class="expand" aria-label="Enlarge image, Giraffe"><img loading="lazy" src="images/the-agency/details/02_giraffe.webp" width="1800" height="1350" alt="Giraffe"></button>
+            <button class="expand" aria-label="Enlarge image, Robot"><img loading="lazy" src="images/the-agency/details/06_robot.webp" width="1800" height="1350" alt="Robot"></button>
+            <button class="expand" aria-label="Enlarge image, Projected Double"><img loading="lazy" src="images/the-agency/details/double.webp" width="1800" height="1200" alt="Projected Double"></button>
+            <button class="expand" aria-label="Enlarge image, Night Fox"><img loading="lazy" src="images/the-agency/details/05_night_fox.webp" width="1800" height="1350" alt="Night Fox"></button>
+            <button class="expand" aria-label="Enlarge image, Jellyfish Courier"><img loading="lazy" src="images/the-agency/details/04_jellyfish_courier.webp" width="1800" height="1350" alt="Jellyfish Courier"></button>
+            <button class="expand" aria-label="Enlarge image, Insomniac Record"><img loading="lazy" src="images/the-agency/details/record.webp" width="1800" height="1200" alt="Insomniac Record"></button>
+            <button class="expand" aria-label="Enlarge image, Five AM Float"><img loading="lazy" src="images/the-agency/details/radio.webp" width="1800" height="1200" alt="Five AM Float"></button>
+            <button class="expand" aria-label="Enlarge image, Kiosk"><img loading="lazy" src="images/the-agency/details/07_kiosk.webp" width="1800" height="1350" alt="Kiosk"></button>
+            <button class="expand" aria-label="Enlarge image, Mirror"><img loading="lazy" src="images/the-agency/details/mirror.webp" width="1800" height="1200" alt="Mirror"></button>
+            <button class="expand" aria-label="Enlarge image, Twin Hand Clock"><img loading="lazy" src="images/the-agency/details/03_twin_hand_clock.webp" width="1800" height="1350" alt="Twin Hand Clock"></button>
+          </div>
+          <details class="agency-sheet">
+            <summary>View closeups</summary>
+            <button class="expand" aria-label="Enlarge image, Nine closeups of the orb and visitors"><img loading="lazy" src="images/the-agency/details/contact-sheet.jpg" width="2652" height="1992" alt="Nine closeups of the orb and visitors"></button>
+          </details>
         </section>
+        <section class="making">
+          <h2>Process</h2>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, Story and game flow"><img loading="lazy" src="images/the-agency/VR-game-flow-detailed-1143x188.webp" width="1143" height="188" alt="Story and game flow"></button>
+          </div>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, Giraffe from concept to materials"><img loading="lazy" src="images/the-agency/giraffe_process_v2.webp" width="1227" height="660" alt="Giraffe from concept to materials"></button>
+            <button class="expand" aria-label="Enlarge image, Fox from concept to materials"><img loading="lazy" src="images/the-agency/fox_process_v2.webp" width="1227" height="660" alt="Fox from concept to materials"></button>
+          </div>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, Unity scene overview"><img loading="lazy" src="images/the-agency/01_scene_overview.webp" width="2400" height="1206" alt="Unity scene overview"></button>
+            <button class="expand" aria-label="Enlarge image, Shader Graph"><img loading="lazy" src="images/the-agency/06_shader_graph.webp" width="2400" height="1206" alt="Shader Graph"></button>
+            <button class="expand" aria-label="Enlarge image, Animation states"><img loading="lazy" src="images/the-agency/07_animator.webp" width="2400" height="1206" alt="Animation states"></button>
+          </div>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, Early interface"><img loading="lazy" src="images/the-agency/01_ui_before.webp" width="1920" height="1080" alt="Early interface"></button>
+            <button class="expand" aria-label="Enlarge image, Physical punch card"><img loading="lazy" src="images/the-agency/01_ui_after.webp" width="2400" height="1350" alt="Physical punch card"></button>
+          </div>
+        </section>
+        <section class="outcome">
+          <h2>The final choice</h2>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, A row of paper numbers waiting to be torn off"><img loading="lazy" src="images/the-agency/29_ending_tear.webp" width="1580" height="815" alt="A row of paper numbers waiting to be torn off"></button>
+          </div>
+        </section>
+        <div class="links project-pdf"><a href="pdf/the-agency.pdf" target="_blank" rel="noopener">View project PDF ↗</a></div>
       </div>
     </article>
     <nav class="next" aria-label="More works"><a href="index.html#works">← All works</a>
-      <a href="unit-1.html"><span class="label">Next work</span>Echo Maze →</a>
+      <a href="i-dont-like-you.html"><span class="label">Next work</span>I don’t like you →</a>
     </nav>
     <dialog aria-label="Image viewer"><button aria-label="Close image">×</button><img alt=""></dialog>
   </main>
