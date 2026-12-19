@@ -23,3 +23,24 @@ button, input, select, textarea {font-family:inherit}
   font-weight:var(--reading-weight);
   line-height:1.19;
 }
+
+/* Draw the icons in the link colour without relying on system emoji fonts. */
+.link-arrow, .works-list a::after, .section-nav a::after {
+  display:inline-block;
+  flex:none;
+  width:1em;
+  height:1em;
+  vertical-align:-.14em;
+  background-color:currentColor;
+  clip-path:polygon(5% 46%,78% 46%,50% 18%,56% 12%,94% 50%,56% 88%,50% 82%,78% 54%,5% 54%);
+}
+.link-arrow.out {transform:rotate(-45deg)}
+.link-arrow.left {transform:rotate(180deg)}
+.link-arrow.down {transform:rotate(90deg)}
+.link-arrow.up {transform:rotate(-90deg)}
+.play-icon {
+  width:.77em;
+  height:.9em;
+  background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}

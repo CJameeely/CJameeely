@@ -51,7 +51,11 @@ if (film) {
     link.href = film.href;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = 'Open on YouTube ↗';
+    link.textContent = 'Open on YouTube ';
+    const arrow = document.createElement('i');
+    arrow.className = 'link-arrow out';
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(arrow);
     film.parentElement.after(link);
     film.replaceWith(frame);
     frame.focus();

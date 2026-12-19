@@ -460,7 +460,7 @@ a {
 }
 
 .section-nav a::after {
-  content: "→";
+  content: "";
   font-size: 14px;
   color: var(--faint);
   margin-left: auto;
@@ -665,7 +665,7 @@ html.scrolled .scroll-badge {
 }
 
 .works-list a::after {
-  content: "→";
+  content: "";
   margin-left: 0;
   font-size: 18px;
   color: var(--muted);
