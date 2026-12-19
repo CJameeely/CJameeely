@@ -8,6 +8,8 @@
   <link rel="icon" href="images/pfavico.ico">
   <link rel="stylesheet" href="typography.css?v=arrows1">
   <link rel="stylesheet" href="gallery.css?v=flow1">
+  <link rel="stylesheet" href="ruins.css">
+  <script defer src="js/ruins.js"></script>
   <script defer src="js/gallery.js?v=arrows1"></script>
 </head>
 <body class="ruins" id="top">
@@ -52,19 +54,113 @@
             <p>You can rebuild the same Shanghai shikumen house three ways after a fire. I wanted to make visible the moment when a gap in the evidence becomes a choice about what the city will remember.</p>
           </div>
         </section>
-        <section class="making study">
+        <section class="making study" id="process">
           <h2>Process</h2>
-          <div class="description">
-            <h3>Reading the evidence</h3>
-            <p>A photograph records what survived the fire. The model traces the remaining walls and places the damaged house back in its lane.</p>
-          </div>
-          <div class="row">
-            <button class="expand" aria-label="Enlarge image, Wireframe study of the lane"><img loading="lazy" src="images/ruins/lane-study.webp" width="1600" height="900" alt="Wireframe study of the lane"></button>
+          <div class="evidence">
+            <div class="description">
+              <h3>Reading the evidence</h3>
+              <p>I traced the walls that survived the fire in Rhino. Where the photograph stopped, I used the proportions of neighbouring Shikumen houses to estimate the missing volume.</p>
+              <p>I marked each part of the model as observed, inferred or imagined. All three repairs begin at the same broken edge.</p>
+            </div>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/ruin.png" width="1200" height="1200" alt="The surviving walls beneath a wireframe roof"></button>
+              <figcaption>01 / Surviving walls</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/zones.png" width="1200" height="1200" alt="Pale surfaces mark the gaps above the fracture"></button>
+              <figcaption>02 / Missing volume</figcaption>
+            </figure>
           </div>
           <div class="description">
             <h3>Choosing a repair</h3>
-            <p>The same gap can hold branching ribs, a folded paper frame or a reconstruction in brick and tile. The interface keeps the viewpoint fixed so you can compare the three proposals.</p>
+            <p>AI reads each reference for a pattern. In Grasshopper, I used those patterns to grow branches, fold paper tubes or lay brickwork around the same stairs and doorways. Switch stages to compare how each structure takes shape.</p>
           </div>
+          <div class="repair-steps" role="group" aria-label="Compare repair stages" hidden>
+            <button data-stage="reference" aria-pressed="false">Reference</button>
+            <button data-stage="molecule" aria-pressed="false">Parameters</button>
+            <button data-stage="skeleton" aria-pressed="true">Skeleton</button>
+            <button data-stage="growth50" aria-pressed="false">50%</button>
+            <button data-stage="growth100" aria-pressed="false">100%</button>
+          </div>
+          <div class="repairs" aria-live="polite">
+            <figure>
+              <button class="expand"><img loading="lazy" data-model="almond" src="images/ruins/process/skeleton_almond.png" width="1200" height="1200" alt="Almond skeleton"></button>
+              <figcaption>Almond</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" data-model="ban" src="images/ruins/process/skeleton_ban.png" width="1200" height="1200" alt="Paper Tube skeleton"></button>
+              <figcaption>Paper Tube</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" data-model="shikumen" src="images/ruins/process/skeleton_shikumen.png" width="1200" height="1200" alt="Shikumen skeleton"></button>
+              <figcaption>Shikumen</figcaption>
+            </figure>
+          </div>
+          <table class="repair-data" aria-label="Completed model measurements">
+            <thead><tr><th>Final model</th><th>Almond</th><th>Paper Tube</th><th>Shikumen</th></tr></thead>
+            <tbody>
+              <tr><th>Points</th><td>272,649</td><td>16,542</td><td>112,000</td></tr>
+              <tr><th>Skeleton</th><td>8,386 m</td><td>1,633 m</td><td>6,413 m</td></tr>
+              <tr><th>Elements</th><td>180,962</td><td>8,770</td><td>62,018</td></tr>
+              <tr><th>Coverage</th><td>99%</td><td>91%</td><td>61%</td></tr>
+            </tbody>
+          </table>
+          <p class="coverage-note">Almond measures the share of the least covered surface within 30 cm of a branch. Paper Tube and Shikumen measure module area against the total missing area.</p>
+          <div class="description">
+            <h3>From one house to a lane</h3>
+            <p>I placed the three repairs back in the lane and tested the camera path from above and at street level. These twelve frames follow the fire, the scan and the return of the houses as lines and particles.</p>
+          </div>
+          <div class="storyboard">
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_01_ai_system.png" width="1200" height="675" alt="AI system"></button>
+              <figcaption>01 / AI system</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_02_upload.png" width="1200" height="675" alt="Image upload"></button>
+              <figcaption>02 / Image upload</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_03_ai_analysis.png" width="1200" height="675" alt="Analysis"></button>
+              <figcaption>03 / Analysis</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_04_fire.png" width="1200" height="675" alt="Fire spread"></button>
+              <figcaption>04 / Fire spread</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_05_damage_scan.png" width="1200" height="675" alt="Damage scan"></button>
+              <figcaption>05 / Damage scan</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_06_ai_inference.png" width="1200" height="675" alt="Inference"></button>
+              <figcaption>06 / Inference</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_07_return.png" width="1200" height="675" alt="Back in the lane"></button>
+              <figcaption>07 / Back in the lane</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_08_almond.png" width="1200" height="675" alt="Almond"></button>
+              <figcaption>08 / Almond</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_09_ban.png" width="1200" height="675" alt="Paper Tube"></button>
+              <figcaption>09 / Paper Tube</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_10_shikumen.png" width="1200" height="675" alt="Shikumen"></button>
+              <figcaption>10 / Shikumen</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_11_reconstructed_city.png" width="1200" height="675" alt="Rebuilt lane"></button>
+              <figcaption>11 / Rebuilt lane</figcaption>
+            </figure>
+            <figure>
+              <button class="expand"><img loading="lazy" src="images/ruins/process/storyboard_12_results.png" width="1200" height="675" alt="Export"></button>
+              <figcaption>12 / Export</figcaption>
+            </figure>
+          </div>
+          <h2>Web interface</h2>
           <div class="row">
             <button class="expand" aria-label="Enlarge image, Photographic evidence upload"><img loading="lazy" src="images/ruins/ui-upload.jpg" width="1228" height="736" alt="Photographic evidence upload"></button>
             <button class="expand" aria-label="Enlarge image, Three repair options in the interface"><img loading="lazy" src="images/ruins/ui-grammars.jpg" width="1228" height="736" alt="Three repair options in the interface"></button>
