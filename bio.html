@@ -1,25 +1,52 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="bio">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About, CJ Li</title>
   <meta name="description" content="Yuxing Li is a researcher and interactive artist working at the intersection of human-AI mediation, slow technology, and emotional communication.">
-  <link rel="icon" href="images/pfavico.ico">
+  <link rel="icon" type="image/x-icon" href="images/pfavico.ico" />
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="js/liquid.js"></script>
-  <script defer src="js/gallery.js"></script>
-  <script defer src="js/type.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css?v=bio2" />
 </head>
-<body class="bio" id="top">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <a class="brand" href="index.html" aria-label="CJ Li, home">CJ Li</a>
-    <nav aria-label="Main"><a href="index.html#works">Works</a><a href="bio.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
-  </header>
-  <main id="main">
-    <canvas id="liquid" data-palette="morandi-flow" aria-hidden="true"></canvas>
+  <canvas data-palette="morandi-flow" id="liquid" aria-hidden="true"></canvas>
+  <aside class="sidebar">
+    <a class="sidebar-brand" href="index.html">CJ Li</a>
+
+    <span class="nav-label">Works</span>
+    <ul class="nav-list">
+      <li><a href="language-distortion.html">Language Distortion</a></li>
+      <li><a href="the-agency.html">The Agency</a></li>
+      <li><a href="i-dont-like-you.html">I Don’t Like Myself</a></li>
+      <li><a href="ruins-reconstruction.html">Interactive Reconstruction of Ruins</a></li>
+      <li><a href="unit-1.html">Echo Maze</a></li>
+    </ul>
+
+    <div class="sidebar-bottom">
+    <div class="sidebar-social">
+        <a class="social-icon" href="https://www.instagram.com/cjameeely/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <div class="social-email-wrap">
+          <button class="social-icon" type="button" aria-label="Email" aria-controls="email-list" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          </button>
+          <div class="email-dropdown" id="email-list" hidden>
+            <a href="mailto:yl11942@nyu.edu">yl11942@nyu.edu</a>
+            <a href="mailto:cjameeely@gmail.com">cjameeely@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <a href="bio.html" class="active" aria-current="page">About</a>
+      <a href="contact.html">Contact Me</a>
+      <span class="copyright">© 2026</span>
+    </div>
+  </aside>
+
+  <main class="content" id="main">
     <article class="bio-page">
       <div class="bio-copy">
         <header>
@@ -41,8 +68,7 @@
       </figure>
     </article>
   </main>
-  <footer id="contact">
-    <div class="foot"><span>© CJ Li 2026</span><a href="contact.html">Contact Me ↗</a><a href="#top">Back to top ↑</a></div>
-  </footer>
+  <script src="js/liquid.js"></script>
+  <script src="js/nav.js"></script>
 </body>
 </html>

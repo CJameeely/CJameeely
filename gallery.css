@@ -100,8 +100,9 @@ body:not(.bio) .mast.scrolled {
 .cover::after {content:"";pointer-events:none}
 .cover::after {z-index:-1;background:linear-gradient(#000a,transparent 24%,transparent 77%,#0006)}
 .language .cover,.ruins .cover {background:#0b1015}
-.language .cover>video,.ruins .cover>img {z-index:0}
-.language .cover>video {background:center / cover no-repeat url("images/language-distortion/cover.webp")}
+.language .cover>picture {position:absolute;inset:0}
+.language .cover>picture img {height:100%;object-fit:cover;object-position:center top}
+.ruins .cover>img {z-index:0}
 .ruins .cover>img {object-fit:contain;object-position:right center;width:62%;left:auto}
 :is(.language,.ruins) .cover::after {z-index:1}
 :is(.language,.ruins) .cover>div {position:relative;z-index:2}
@@ -208,7 +209,6 @@ body.language .cover::after {background:linear-gradient(#0007,transparent 20%,tr
   .ruins .cover>div {max-width:none;padding:26px var(--edge) 0}
   .ruins .cover .cover-title {font-size:min(10vw,54px)}
   body.ruins .cover::after {background:linear-gradient(#0008,transparent 16%)}
-  .language .cover>video {object-position:53% center}
 
 }
 
@@ -242,7 +242,9 @@ body.language .cover::after {background:linear-gradient(#0007,transparent 20%,tr
 
 .agency-chapter {margin-bottom:var(--space)}
 .agency-chapter > .description {max-width:62ch;margin-bottom:28px}
-.agency-chapter h3 {
+.study .description {max-width:62ch;margin-bottom:24px}
+.study .row + .description {margin-top:clamp(40px,5vw,80px)}
+.study h3,.agency-chapter h3 {
   font-size:clamp(28px,3vw,48px);
   font-weight:var(--display-weight);
   line-height:1.1;
@@ -272,4 +274,11 @@ body.language .cover::after {background:linear-gradient(#0007,transparent 20%,tr
   .agency-grid > :first-child {grid-column:1 / -1}
   .agency-orb {grid-template-columns:1fr;gap:10px}
   .agency-orb > :first-child {width:72%;justify-self:center}
+}
+
+@media(max-width:760px) {
+  .study .pairs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .study .pairs img {aspect-ratio:3/4;object-fit:cover}
+  .study .pairs > :first-child:nth-last-child(3) {grid-column:1 / -1}
+  .study .pairs > :first-child:nth-last-child(3) img {aspect-ratio:auto}
 }

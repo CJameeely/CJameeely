@@ -7,8 +7,10 @@
   <meta name="description" content="Inside a metal frame, a willow bends, a succulent fills with air and a mechanical flower opens. How much can we understand from a gesture alone?">
   <link rel="icon" href="images/pfavico.ico">
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="gallery.css?v=20261219">
+  <link rel="stylesheet" href="gallery.css?v=studies1">
   <script defer src="js/gallery.js"></script>
+  <link rel="stylesheet" href="flower.css?v=8">
+  <script defer src="js/flower.js?v=11"></script>
 </head>
 <body class="language" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -19,7 +21,10 @@
   <main id="main">
     <article id="work" data-work="language">
       <header class="cover">
-        <video muted loop playsinline preload="none" poster="images/language-distortion/cover.webp" data-mp4="images/language-distortion/cover.mp4" aria-hidden="true"></video>
+        <picture>
+          <source media="(orientation: portrait)" srcset="images/language-distortion/final-tall.jpg">
+          <img fetchpriority="high" src="images/language-distortion/final-wide.jpg" width="1800" height="1011" alt="Three mechanical plants in a metal frame beside a laptop">
+        </picture>
         <div>
           <div class="cover-title">Language Distortion</div>
           <p>Three mechanical plants speak in gestures.</p>
@@ -51,29 +56,63 @@
             <p>A robotic willow bends, a succulent fills with air and a flower opens. When a pause feels like hesitation, how much of the message are we inventing?</p>
           </div>
         </section>
-        <section class="stills">
-          <h2>Installation and details</h2>
-          <div class="row">
-            <button class="expand" aria-label="Enlarge image, Installation view with the control screen"><img loading="lazy" src="images/language-distortion/final-wide.jpg" width="1800" height="1011" alt="Installation view with the control screen"></button>
-          </div>
+        <section class="stills study">
+          <h2>Details</h2>
           <div class="row">
             <button class="expand" aria-label="Enlarge image, Mechanical petals"><img loading="lazy" src="images/language-distortion/final-1.jpg" width="1800" height="1011" alt="Mechanical petals"></button>
             <button class="expand" aria-label="Enlarge image, Inflated leaves"><img loading="lazy" src="images/language-distortion/final-2.jpg" width="1800" height="1011" alt="Inflated leaves"></button>
           </div>
         </section>
-        <section class="making">
+        <section class="flower" id="mechanism" aria-labelledby="flower-heading" hidden>
+          <h2 id="flower-heading">Inside the installation</h2>
+          <div class="flower-stage">
+            <div class="flower-note">Drag to rotate</div>
+            <canvas tabindex="0" aria-label="Mechanical flower, succulent and tentacle model. Drag or use the arrow keys to rotate."></canvas>
+            <div class="model-zoom">
+              <button type="button" aria-label="Zoom out">−</button>
+              <button type="button" aria-label="Reset view">Reset</button>
+              <button type="button" aria-label="Zoom in">+</button>
+            </div>
+            <div class="flower-controls">
+              <input type="range" min="0" max="100" value="88" aria-label="Separate the installation parts">
+              <div><span>Assembled</span><span>Exploded</span></div>
+            </div>
+          </div>
+          <p class="flower-caption">Two 3D-printed spools wind the tentacles’ left and right tendons in pairs. A pin on the servo’s printed disc lifts and lowers the flower’s central rod. Wiring is schematic.</p>
+        </section>
+        <section class="making study">
           <h2>Process</h2>
-          <div class="row">
-            <button class="expand" aria-label="Enlarge image, Mechanical structure, materials and control system"><img loading="lazy" src="images/work-process/language-process-4.webp" width="2400" height="868" alt="Mechanical structure, materials and control system"></button>
+          <div class="description">
+            <h3>A flower that opens</h3>
+            <p>A servo pulls on a ring of printed joints. Loops of stretch mesh catch the light and leave the joints visible as the petals open.</p>
           </div>
           <div class="row">
-            <button class="expand" aria-label="Enlarge image, Fabrication and assembly of the three plants"><img loading="lazy" src="images/work-process/language-process-5.webp" width="2400" height="900" alt="Fabrication and assembly of the three plants"></button>
+            <button class="expand" aria-label="Enlarge image, Printed joints and servo mounts"><img loading="lazy" src="images/language-distortion/struct-parts.jpg" width="1800" height="927" alt="Printed joints and servo mounts"></button>
+            <button class="expand" aria-label="Enlarge image, Assembled flower mechanism"><img loading="lazy" src="images/language-distortion/struct-skeleton.jpg" width="1800" height="847" alt="Assembled flower mechanism"></button>
+            <button class="expand" aria-label="Enlarge image, Mesh petals attached to the joints"><img loading="lazy" src="images/language-distortion/proc-flower-2.jpg" width="1350" height="1800" alt="Mesh petals attached to the joints"></button>
+          </div>
+          <div class="description">
+            <h3>Air and movement</h3>
+            <p>Air fills the succulent’s sealed leaves. For the willow, I tested a chain of small joints so the whole branch could bend in one continuous curve.</p>
+          </div>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, Inflation test on the workbench"><img loading="lazy" src="images/language-distortion/proc-succ-2.jpg" width="1800" height="1012" alt="Inflation test on the workbench"></button>
+            <button class="expand" aria-label="Enlarge image, Flexible willow branch prototype"><img loading="lazy" src="images/language-distortion/proc-willow-1.jpg" width="1800" height="1012" alt="Flexible willow branch prototype"></button>
+          </div>
+          <div class="description">
+            <h3>Three ways of listening</h3>
+            <p>The camera follows facial expressions and posture. A microphone picks up changes in the voice. Each plant has its own Arduino board to turn those signals into movement.</p>
+          </div>
+          <div class="row">
+            <button class="expand" aria-label="Enlarge image, Support frame in the workshop"><img loading="lazy" src="images/language-distortion/proto-frame.jpg" width="1800" height="1012" alt="Support frame in the workshop"></button>
+            <button class="expand" aria-label="Enlarge image, Flower mounted in the frame"><img loading="lazy" src="images/language-distortion/proto-flower.jpg" width="1800" height="1012" alt="Flower mounted in the frame"></button>
+            <button class="expand" aria-label="Enlarge image, Camera test on the laptop"><img loading="lazy" src="images/language-distortion/proto-laptop.jpg" width="1800" height="1013" alt="Camera test on the laptop"></button>
           </div>
         </section>
-        <section class="outcome">
+        <section class="outcome study">
           <h2>Final installation</h2>
           <div class="row">
-            <button class="expand" aria-label="Enlarge image, Final installation"><img loading="lazy" src="images/work-process/language-distortion-final.webp" width="2400" height="900" alt="Final installation"></button>
+            <button class="expand" aria-label="Enlarge image, Mechanical plants and control screen"><img loading="lazy" src="images/language-distortion/final-wide.jpg" width="1800" height="1011" alt="Mechanical plants and control screen"></button>
           </div>
         </section>
         <div class="links project-pdf"><a href="pdf/language-distortion.pdf" target="_blank" rel="noopener">View project PDF ↗</a></div>
