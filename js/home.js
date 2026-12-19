@@ -65,7 +65,42 @@
     }
     canvas.dispatchEvent(new CustomEvent('workcolor', {detail:link?.dataset.work}));
   }
+  // Touch screens have no persistent hover. Leave taps free for navigation.
+  const rows = [...document.querySelectorAll('.works-list a')];
+  let cycle, current = 0, scrollFrame;
+  function mobileColor() {
+    clearTimeout(cycle);
+    if (!mobile.matches || document.hidden || preview) return;
+    if (reduced.matches) return;
+    const middle = innerHeight / 2;
+    if (rows.length && works.getBoundingClientRect().top <= middle) {
+      const distance = row => {
+        const rect = row.getBoundingClientRect();
+        return Math.abs(rect.top + rect.height / 2 - middle);
+      };
+      color(rows.reduce((a,b) => distance(a) < distance(b) ? a : b));
+      return;
+    }
+    color(links[current]);
+    cycle = setTimeout(() => {
+      current = (current + 1) % links.length;
+      mobileColor();
+    }, 3400);
+  }
+  function refreshMobile() {
+    clearTimeout(cycle);
+    color(null);
+    mobileColor();
+  }
+  window.addEventListener('scroll', () => {
+    if (!mobile.matches || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; mobileColor(); });
+  }, {passive:true});
+  mobile.addEventListener('change', refreshMobile);
+  document.addEventListener('visibilitychange', mobileColor);
+  window.addEventListener('pageshow', mobileColor);
   function cancel() {
+    clearTimeout(cycle);
     clearTimeout(navigation);
     preview?.remove();
     preview = null;
@@ -98,8 +133,17 @@
     navigation = setTimeout(() => location.assign(link.href), 850);
   }
   for (const link of [...links, ...entries]) {
-    link.addEventListener('pointerenter', () => { if (!preview) color(link); });
-    link.addEventListener('pointerleave', () => { if (!preview) color(null); });
+    link.addEventListener('pointerenter', () => {
+      if (preview) return;
+      if (mobile.matches && title.contains(link)) current = links.indexOf(link);
+      if (mobile.matches) clearTimeout(cycle);
+      color(link);
+    });
+    link.addEventListener('pointerleave', () => {
+      if (preview) return;
+      if (mobile.matches && !reduced.matches) mobileColor();
+      else color(null);
+    });
     link.addEventListener('focus', () => color(link));
     link.addEventListener('blur', () => { if (!preview) color(null); });
     if (title.contains(link)) link.addEventListener('click', open);
@@ -117,6 +161,6 @@
   });
   window.addEventListener('pagehide', cancel);
   window.addEventListener('pageshow', resetWords);
-  reduced.addEventListener('change', cancel);
+  reduced.addEventListener('change', () => { cancel(); mobileColor(); });
   resetWords();
 })();

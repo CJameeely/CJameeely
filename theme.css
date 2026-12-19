@@ -473,3 +473,7 @@ html.scrolled .scroll-badge { transform: rotate(180deg) translateY(-8px); }
   .bio-image img {aspect-ratio:16/10}
   .bio .content {padding-block:36px 60px}
 }
+
+@media (max-width:800px), (pointer:coarse) {
+  #sentence .lit img,.works-list a.lit .works-preview {filter:none}
+}
