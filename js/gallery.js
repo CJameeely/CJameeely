@@ -8,6 +8,7 @@ if (viewer) {
     const img = photos[index].querySelector('img');
     picture.src = img.src;
     picture.alt = img.alt;
+    picture.classList.toggle("process-photo", Boolean(img.closest(".making")));
   }
   photos.forEach((button,i) => {
     const img = button.querySelector('img');
