@@ -14,7 +14,7 @@ const sentence = [
   {type:'work', id:'mirror', alt:"I Don’t Like Myself", src:'images/home/mirror.webp', href:'i-dont-like-you.html'},
   {type:'text', value:' mirror that forgets my face.'},
   {type:'break'},
-  {type:'work', id:'ruins', alt:'Interactive Reconstruction of Ruins', src:'images/home/ruins.webp', href:'ruins-reconstruction.html'},
+  {type:'work', id:'ruins', alt:'Interactive Reconstruction of Ruins', src:'images/ruins/lane-study.webp', href:'ruins-reconstruction.html'},
   {type:'text', value:' Cracks that hold,'},
   {type:'break'},
   {type:'text', value:'and a '},

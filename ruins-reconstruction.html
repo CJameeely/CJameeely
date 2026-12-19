@@ -7,10 +7,11 @@
   <meta name="description" content="Three different repairs start with the same fragment of a Shanghai lane house. Moving between them, the viewer decides where the evidence ends and the imagined building begins.">
   <link rel="icon" href="images/pfavico.ico">
   <link rel="stylesheet" href="typography.css?v=arrows1">
-  <link rel="stylesheet" href="gallery.css?v=studies1">
+  <link rel="stylesheet" href="gallery.css?v=flow1">
   <script defer src="js/gallery.js?v=arrows1"></script>
 </head>
 <body class="ruins" id="top">
+  <canvas id="liquid" data-palette="morandi-flow" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <a class="brand" href="index.html" aria-label="CJ Li, home">CJ Li</a>
@@ -19,7 +20,7 @@
   <main id="main">
     <article id="work" data-work="ruins">
       <header class="cover">
-        <img fetchpriority="high" src="images/ruins/hero.jpg" width="1086" height="1448" alt="A line drawing extends the brick walls of a damaged shikumen">
+        <img fetchpriority="high" src="images/ruins/lane-study.webp" width="1600" height="900" alt="An overhead wireframe study of a Shanghai lane and its adjoining houses">
         <div>
           <div class="cover-title">Interactive Reconstruction of Ruins</div>
           <p>One Shanghai lane house, three possible futures.</p>
@@ -87,5 +88,6 @@
   <footer id="contact">
     <div class="foot"><span>© CJ Li 2026</span><a href="contact.html">Contact Me <i class="link-arrow out" aria-hidden="true"></i></a><a href="#top">Back to top <i class="link-arrow up" aria-hidden="true"></i></a></div>
   </footer>
+  <script src="js/liquid.js"></script>
 </body>
 </html>
